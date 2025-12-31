@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>.</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="dot"></div>
+      <strong>Skin Preview</strong>
+      <span class="muted">by gabriel</span>
+    </div>
+
+    <div class="actions">
+      <button id="btnReset" class="btn ghost" title="Resetar visão">Reset</button>
+      <button id="btnScreenshot" class="btn" title="Salvar screenshot">Screenshot</button>
+      <button id="btnDownloadSkin" class="btn ghost" title="Baixar a skin carregada">Baixar skin</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <h2>亥.</h2>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Arraste e solte uma skin PNG aqui">
+        <div>
+          <p><strong>Arraste e solte</strong> a skin aqui</p>
+          <p class="muted">PNG (64x64, 64x32, HD também)</p>
+        </div>
+        <label class="btn small">
+          Escolher arquivo
+          <input id="fileInput" type="file" accept="image/png" hidden />
+        </label>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>URL da skin (PNG)</label>
+          <input id="urlInput" type="url" placeholder="https://.../skin.png" />
+        </div>
+        <button id="btnLoadUrl" class="btn small">Carregar</button>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Username (puxa skin a partir do nick)</label>
+          <input id="userInput" type="text" placeholder="ex: Notch" />
+          <p class="hint"></p>
+        </div>
+        <button id="btnLoadUser" class="btn small">Buscar</button>
+      </div>
+
+      <hr />
+
+      <h2>Controles</h2>
+
+      <div class="field">
+        <label>Rotação automática</label>
+        <div class="switchRow">
+          <label class="switch">
+            <input id="autoRotateToggle" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+          <span id="autoRotateLabel" class="muted tiny">Ligado</span>
+        </div>
+      </div>
+
+      <div class="status">
+        <span class="pill">Status</span>
+        <span id="statusText" class="muted">Ready.</span>
+      </div>
+    </section>
+
+    <section class="stage" aria-label="Área de visualização">
+      <div class="stageTop">
+        <div>
+          <h2>Preview</h2>
+          <div class="muted tiny"></div>
+        </div>
+      </div>
+
+      <div id="canvasWrap" class="canvasWrap">
+        <canvas id="skinCanvas"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/skinview3d@3.4.1/bundles/skinview3d.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
